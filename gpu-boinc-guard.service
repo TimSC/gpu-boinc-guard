@@ -1,0 +1,26 @@
+[Unit]
+Description=Disable BOINC (CPU+GPU) while non-BOINC GPU load is high
+Documentation=file:/home/tim/dev/gpumonitor/README.md
+After=network.target boinc-client.service
+Wants=boinc-client.service
+
+[Service]
+Type=simple
+# Root is required to read gui_rpc_auth.cfg for boinccmd and to classify
+# processes belonging to other users/containers via /proc.
+ExecStart=/usr/bin/python3 /home/tim/dev/gpumonitor/gpu_boinc_guard.py
+Restart=on-failure
+RestartSec=15
+Nice=10
+
+# Configuration (optional):
+#Environment=GPU_MONITOR_THRESHOLD=30
+#Environment=GPU_MONITOR_INTERVAL=10
+Environment=GPU_MONITOR_REENABLE_AFTER=6
+#Environment=GPU_MONITOR_DRY_RUN=0
+# Comma-separated process names (comm or exe basename) that never trigger a suspend:
+# (default: steamwebhelper; setting this replaces the default)
+#Environment=GPU_MONITOR_IGNORE=steamwebhelper,otherapp
+
+[Install]
+WantedBy=multi-user.target
