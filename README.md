@@ -77,3 +77,7 @@ sudo systemctl disable --now gpu-boinc-guard.service
 sudo rm /etc/systemd/system/gpu-boinc-guard.service
 sudo systemctl daemon-reload
 ```
+
+## License
+
+This project is licensed under the [BSD 3-Clause License](LICENSE).
